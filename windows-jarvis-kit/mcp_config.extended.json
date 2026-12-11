@@ -1,0 +1,37 @@
+{
+  "mcpServers": {
+    "windows-mcp": {
+      "command": "uvx",
+      "args": ["windows-mcp", "serve"],
+      "timeoutSeconds": 300
+    },
+    "computer-control-mcp": {
+      "command": "uvx",
+      "args": ["computer-control-mcp@latest"],
+      "timeoutSeconds": 300
+    },
+    "desktop-control-nexus": {
+      "command": "npx",
+      "args": ["-y", "desktop-control-nexus"],
+      "timeoutSeconds": 300,
+      "disabled": true
+    },
+    "oriel": {
+      "command": "C:\\Users\\<YourUsername>\\AppData\\Local\\Programs\\oriel\\oriel.exe",
+      "args": ["mcp"],
+      "timeoutSeconds": 180,
+      "disabled": true
+    },
+    "whisper": {
+      "command": "<PathToWhisperMcp>\\.venv\\Scripts\\python.exe",
+      "args": ["<PathToWhisperMcp>\\server.py"],
+      "env": {
+        "WHISPER_MODEL": "small",
+        "WHISPER_DEVICE": "auto",
+        "WHISPER_COMPUTE_TYPE": "default"
+      },
+      "timeoutSeconds": 300,
+      "disabled": true
+    }
+  }
+}
