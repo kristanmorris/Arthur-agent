@@ -48,7 +48,7 @@ def parse_frontmatter(skill_file: Path) -> dict:
 
 
 def discover_skills() -> list[dict]:
-    """Discover skills cleanly, keeping flat Obsidian mirrors synced with SKILL.md."""
+    """Discover skills cleanly from skills/<name>/SKILL.md (or standalone .md)."""
     skills_by_name: dict[str, dict] = {}
     if not SKILLS_DIR.exists():
         return []
@@ -63,17 +63,10 @@ def discover_skills() -> list[dict]:
 
         meta = parse_frontmatter(skill_md)
         name = meta["name"] or item.name
-
-        mirror_md = SKILLS_DIR / f"{name}.md"
-        canonical_text = skill_md.read_text(encoding="utf-8")
-        if not mirror_md.exists() or mirror_md.read_text(encoding="utf-8") != canonical_text:
-            mirror_md.write_text(canonical_text, encoding="utf-8")
-
         skills_by_name[name] = {
             "name": name,
             "description": meta["description"],
             "path": skill_md,
-            "obsidian_path": mirror_md,
             "has_dir": True,
         }
 
@@ -89,7 +82,6 @@ def discover_skills() -> list[dict]:
             "name": name,
             "description": meta["description"],
             "path": item,
-            "obsidian_path": item,
             "has_dir": False,
         }
 
@@ -102,11 +94,8 @@ def update_readme(skills: list[dict]) -> None:
     for s in skills:
         name = s["name"]
         desc = s["description"] or "Custom skill"
-        if s["has_dir"]:
-            links = f"[SKILL.md](./skills/{name}/SKILL.md) · [{name}.md](./skills/{name}.md)"
-        else:
-            links = f"[{name}.md](./skills/{name}.md)"
-        table_rows.append(f"| `{name}` | {links} | {desc} | Active |")
+        link = f"[`{name}`](./skills/{name}/SKILL.md)" if s["has_dir"] else f"[`{name}`](./skills/{name}.md)"
+        table_rows.append(f"| {link} | {desc} | Active |")
 
     rows_text = "\n".join(table_rows)
     content = f"""# Arthur Agent
@@ -115,10 +104,10 @@ A centralized repository for Arthur Agent skills, configurations, and automation
 
 ## Skills Directory
 
-All skills are stored under [`skills/`](./skills) with standard `SKILL.md` definitions and flat Obsidian notes:
+All skills are stored under [`skills/`](./skills) with standard `SKILL.md` definitions:
 
-| Skill | Files | Description | Status |
-|---|---|---|---|
+| Skill | Description | Status |
+|---|---|---|
 {rows_text}
 
 ## Windows Jarvis Setup Kit
@@ -145,8 +134,7 @@ python3 scripts/sync.py "feat(skills): update skills library"
 ```
 
 This:
-- Keeps flat Obsidian `.md` mirrors in sync with `skills/<name>/SKILL.md`
-- Regenerates `README.md`
+- Discovers all skills in `skills/` and regenerates `README.md`
 - Commits and pushes changes to GitHub (`main` branch)
 - Synchronizes skills, `README.md`, and `windows-jarvis-kit/` directly to Google Drive
 """

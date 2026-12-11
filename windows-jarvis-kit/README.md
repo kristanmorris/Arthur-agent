@@ -124,12 +124,12 @@ Verify that both windows-mcp and computer-control-mcp are connected and working 
 - [Astral uv Documentation](https://docs.astral.sh/uv/) — `uv` and `uvx` package runner
 
 ### 2. Windows Desktop Control MCP Repos (With Local Skills)
-- [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) -> Skill: [`windows-mcp`](../skills/windows-mcp.md)
-- [AB498/computer-control-mcp](https://github.com/AB498/computer-control-mcp) -> Skill: [`computer-control-mcp`](../skills/computer-control-mcp.md)
-- [isaiasmariano148-eng/DesktopControlNexus](https://github.com/isaiasmariano148-eng/DesktopControlNexus) -> Skill: [`desktop-control-nexus`](../skills/desktop-control-nexus.md)
-- [YordiLorenzo/oriel](https://github.com/YordiLorenzo/oriel) -> Skill: [`oriel`](../skills/oriel.md)
+- [CursorTouch/Windows-MCP](https://github.com/CursorTouch/Windows-MCP) -> Skill: [`windows-mcp`](../skills/windows-mcp/SKILL.md)
+- [AB498/computer-control-mcp](https://github.com/AB498/computer-control-mcp) -> Skill: [`computer-control-mcp`](../skills/computer-control-mcp/SKILL.md)
+- [isaiasmariano148-eng/DesktopControlNexus](https://github.com/isaiasmariano148-eng/DesktopControlNexus) -> Skill: [`desktop-control-nexus`](../skills/desktop-control-nexus/SKILL.md)
+- [YordiLorenzo/oriel](https://github.com/YordiLorenzo/oriel) -> Skill: [`oriel`](../skills/oriel/SKILL.md)
 
 ### 3. Custom Voice & Agent Skills Repos (With Local Skills)
-- [mcp-use/mcp-use-voice-assistant](https://github.com/mcp-use/mcp-use-voice-assistant) -> Skill: [`mcp-use-voice-assistant`](../skills/mcp-use-voice-assistant.md)
-- [GarfieldHuang/whisper-mcp](https://github.com/GarfieldHuang/whisper-mcp) -> Skill: [`whisper-mcp`](../skills/whisper-mcp.md)
+- [mcp-use/mcp-use-voice-assistant](https://github.com/mcp-use/mcp-use-voice-assistant) -> Skill: [`mcp-use-voice-assistant`](../skills/mcp-use-voice-assistant/SKILL.md)
+- [GarfieldHuang/whisper-mcp](https://github.com/GarfieldHuang/whisper-mcp) -> Skill: [`whisper-mcp`](../skills/whisper-mcp/SKILL.md)
 - [Antigravity GitHub Topic](https://github.com/topics/antigravity) — Community skills, plugins, and automation workflows
